@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--@head-->
+<title>Plan your trip — Kyma Travel</title>
+<meta name="description" content="Answer four short questions and a Kyma planner will send you a day-by-day plan within five days.">
+</head>
+<body id="top">
+<!--@header-->
+<main id="main">
+  <section class="wrap plan section" style="padding-bottom:var(--section)">
+    <div class="plan__aside">
+      <h1 class="d2" data-split="lines">Plan your trip</h1>
+      <p class="lead" data-reveal>Four short questions. A planner replies within one working day, and you'll have a full plan in five.</p>
+      <dl class="contact-list" data-reveal>
+        <div><dt>Call</dt><dd><a href="tel:+302100000000">+30 210 000 0000</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:hello@kyma.travel">hello@kyma.travel</a></dd></div>
+        <div><dt>Hours</dt><dd>Mon to Sat, 9:00 to 19:00 (Athens)</dd></div>
+      </dl>
+      <div class="frame" data-clip><img src="media/desk.webp" alt="Map, notebook and camera on a planner's desk" loading="lazy"></div>
+    </div>
+
+    <div class="planner" data-reveal>
+      <div class="planner__bar"><b style="font-weight:500">Step 1 of 4</b><div><i></i></div></div>
+      <form novalidate>
+        <fieldset class="pstep is-on">
+          <legend>Where would you like to go?</legend>
+          <div class="choices">
+            <label><input type="checkbox" name="where" value="Santorini"><span>Santorini</span></label>
+            <label><input type="checkbox" name="where" value="Amalfi Coast"><span>Amalfi Coast</span></label>
+            <label><input type="checkbox" name="where" value="Kyoto"><span>Kyoto</span></label>
+            <label><input type="checkbox" name="where" value="Marrakech"><span>Marrakech</span></label>
+            <label><input type="checkbox" name="where" value="Bali"><span>Bali</span></label>
+            <label><input type="checkbox" name="where" value="Lisbon"><span>Lisbon</span></label>
+            <label><input type="checkbox" name="where" value="Maldives"><span>Maldives</span></label>
+            <label><input type="checkbox" name="where" value="Patagonia"><span>Patagonia</span></label>
+            <label><input type="checkbox" name="where" value="Surprise me"><span>Surprise me</span></label>
+          </div>
+          <p class="pstep__error" role="alert"></p>
+        </fieldset>
+
+        <fieldset class="pstep">
+          <legend>When, and who's coming?</legend>
+          <label class="field"><span>Month</span>
+            <select name="month">
+              <option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option selected>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option><option>I'm flexible</option>
+            </select>
+          </label>
+          <div class="field-row">
+            <div class="field"><span class="field-label" id="l-nights">Nights</span>
+              <div class="stepper" data-min="3" data-max="21" role="group" aria-labelledby="l-nights"><button type="button" data-step="-1" aria-label="Fewer nights">−</button><output>7</output><input type="hidden" name="nights" value="7"><button type="button" data-step="1" aria-label="More nights">+</button></div>
+            </div>
+            <div class="field"><span class="field-label" id="l-people">Travellers</span>
+              <div class="stepper" data-min="1" data-max="12" role="group" aria-labelledby="l-people"><button type="button" data-step="-1" aria-label="Fewer travellers">−</button><output>2</output><input type="hidden" name="people" value="2"><button type="button" data-step="1" aria-label="More travellers">+</button></div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="pstep">
+          <legend>Budget and pace</legend>
+          <label class="range"><span class="field-label">Budget per person, flights aside</span>
+            <output>€4,000</output>
+            <input type="range" name="budget" min="1500" max="10000" step="250" value="4000">
+          </label>
+          <div class="field"><span class="field-label">How full should the days be?</span>
+            <div class="choices">
+              <label><input type="radio" name="pace" value="Slow, lots of free time" checked><span>Slow, lots of free time</span></label>
+              <label><input type="radio" name="pace" value="Balanced"><span>Balanced</span></label>
+              <label><input type="radio" name="pace" value="See as much as possible"><span>See as much as possible</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="pstep">
+          <legend>Where should we send the plan?</legend>
+          <div class="field-row">
+            <label class="field"><span>Your name</span><input name="name" autocomplete="name" required><small role="alert"></small></label>
+            <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required><small role="alert"></small></label>
+          </div>
+          <label class="field"><span>Anything we should know? (optional)</span><textarea name="note" placeholder="An anniversary, a food allergy, a place you've already been"></textarea></label>
+        </fieldset>
+
+        <div class="planner__nav">
+          <button class="planner__back" type="button" hidden>Back</button>
+          <button class="btn planner__next" type="submit"><span>Continue</span></button>
+        </div>
+      </form>
+
+      <div class="planner__done" hidden role="status">
+        <h2 class="d3">Request sent. Thank you, <span data-name></span>.</h2>
+        <p class="body">A planner will write to <b data-email></b> within one working day.</p>
+        <dl class="summary"></dl>
+        <a class="link" href="destinations.html">Browse destinations while you wait</a>
+      </div>
+    </div>
+  </section>
+</main>
+<!--@footer-->
+</body>
+</html>
