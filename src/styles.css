@@ -511,3 +511,4 @@ body[data-header='light'] .site-header:not(.is-scrolled) .btn--ink { --bg: var(-
 @media (max-width: 52rem) {
   .detail-hero__media::after { background: linear-gradient(180deg, rgba(12, 29, 54, .3) 0%, rgba(12, 29, 54, .05) 28%, rgba(12, 29, 54, .86) 78%); }
 }
+.dest-grid { align-items: start; }
