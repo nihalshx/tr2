@@ -8,6 +8,9 @@ import { InertiaPlugin } from 'gsap/InertiaPlugin'
 import Lenis from 'lenis'
 
 gsap.registerPlugin(ScrollTrigger, SplitText, Flip, Draggable, InertiaPlugin)
+// Phone address bars resize the viewport while scrolling; ignoring that stops pinned sections from jumping.
+ScrollTrigger.config({ ignoreMobileResize: true })
+gsap.defaults({ force3D: true })
 
 const $ = (s, el = document) => el.querySelector(s)
 const $$ = (s, el = document) => [...el.querySelectorAll(s)]
@@ -19,7 +22,8 @@ const mm = gsap.matchMedia()
 /* ---------- smooth scroll ---------- */
 let lenis
 if (!reduced) {
-  lenis = new Lenis({ lerp: 0.11, anchors: true })
+  // Wheel and trackpad are eased; touch keeps the phone's own native scrolling, which is the smoothest there.
+  lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, anchors: { offset: 0, duration: 1.4 } })
   lenis.on('scroll', ScrollTrigger.update)
   gsap.ticker.add((t) => lenis.raf(t * 1000))
   gsap.ticker.lagSmoothing(0)
@@ -70,12 +74,26 @@ matchMedia(DESKTOP).addEventListener('change', (e) => e.matches && document.body
 const curtain = $('.curtain')
 function enter() {
   if (reduced) return initAnimations()
-  gsap.timeline()
-    .set(curtain, { yPercent: 0 })
-    .to('.curtain__mark', { autoAlpha: 0, y: -20, duration: 0.4, ease: 'power2.in' }, 0.25)
-    .to(curtain, { yPercent: -100, duration: 1.1, ease: 'expo.inOut' }, 0.35)
-    .add(initAnimations, 0.75)
-    .set(curtain, { visibility: 'hidden' })
+  // Hold the curtain until the first screen's media is ready (2.5s at most), so nothing pops in afterwards.
+  const media = $('.hero video, .detail-hero__media img, .page-hero img, .page-hero video')
+  const ready = new Promise((res) => {
+    if (!media) return res()
+    const done = media.tagName === 'VIDEO' ? media.readyState >= 3 : media.complete
+    if (done) return res()
+    media.addEventListener(media.tagName === 'VIDEO' ? 'canplay' : 'load', res, { once: true })
+    media.addEventListener('error', res, { once: true })
+    setTimeout(res, 2500)
+  })
+  const bar = gsap.fromTo('.curtain__bar i', { scaleX: 0 }, { scaleX: 0.85, duration: 2.5, ease: 'power1.out' })
+  ready.then(() => {
+    bar.kill()
+    gsap.timeline()
+      .to('.curtain__bar i', { scaleX: 1, duration: 0.3, ease: 'power2.out' })
+      .to('.curtain__mark, .curtain__bar', { autoAlpha: 0, y: -16, duration: 0.35, ease: 'power2.in' })
+      .to(curtain, { yPercent: -100, duration: 1.05, ease: 'expo.inOut' }, '-=0.1')
+      .add(initAnimations, '-=0.72')
+      .set(curtain, { visibility: 'hidden' })
+  })
 }
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href]')
@@ -86,6 +104,7 @@ document.addEventListener('click', (e) => {
   gsap.timeline({ onComplete: () => { location.href = a.href } })
     .set(curtain, { yPercent: 100, visibility: 'visible' })
     .set('.curtain__mark', { autoAlpha: 1, y: 0 })
+    .set('.curtain__bar', { autoAlpha: 0 })
     .to(curtain, { yPercent: 0, duration: 0.7, ease: 'expo.inOut' })
 })
 addEventListener('pageshow', (e) => e.persisted && gsap.set(curtain, { yPercent: -100, visibility: 'hidden' }))
@@ -131,19 +150,27 @@ function initAnimations() {
     onEnter: (els) => gsap.fromTo(els, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.09 }),
   })
 
-  // Images open like a shutter, then drift at their own pace.
+  // Images open like a shutter while the picture inside settles back, then drift at their own pace.
   $$('[data-clip]').forEach((el) => {
+    const delay = parseFloat(el.dataset.delay || 0)
+    const st = { trigger: el, start: 'top 94%', once: true }
     gsap.fromTo(el, { autoAlpha: 1, clipPath: 'inset(100% 0% 0% 0% round 1.4rem)' }, {
-      clipPath: 'inset(0% 0% 0% 0% round 1.4rem)', duration: 1.3, ease: 'expo.out', clearProps: 'clipPath',
-      delay: parseFloat(el.dataset.delay || 0),
-      scrollTrigger: { trigger: el, start: 'top 94%', once: true },
+      clipPath: 'inset(0% 0% 0% 0% round 1.4rem)', duration: 1.4, ease: 'expo.out', clearProps: 'clipPath', delay, scrollTrigger: st,
     })
+    const inner = $('img, video', el)
+    if (inner) gsap.from(inner, { scale: 1.28, duration: 1.9, ease: 'expo.out', delay, scrollTrigger: st })
   })
   $$('.frame > img, .frame > video').forEach((img) => {
-    if (img.closest('.days__sticky')) return
+    if (img.closest('.days__sticky, .rail')) return
     gsap.fromTo(img, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } })
   })
   $$('.cta__media').forEach((m) => gsap.fromTo(m, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: m.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }))
+
+  // Films only decode while they are on screen.
+  $$('video').forEach((v) => ScrollTrigger.create({
+    trigger: v, start: 'top bottom', end: 'bottom top',
+    onToggle: (self) => { if (self.isActive) { if (!v.dataset.userPaused) v.play().catch(() => {}) } else v.pause() },
+  }))
 
   // Numbers count up.
   $$('[data-count]').forEach((el) => {
@@ -210,6 +237,7 @@ function home() {
   toggle?.addEventListener('click', () => {
     const paused = video.paused
     paused ? video.play() : video.pause()
+    if (paused) delete video.dataset.userPaused; else video.dataset.userPaused = '1'
     toggle.classList.toggle('is-paused', !paused)
     toggle.setAttribute('aria-label', paused ? 'Pause film' : 'Play film')
     $('b', toggle).textContent = paused ? 'Pause film' : 'Play film'
@@ -220,12 +248,15 @@ function home() {
   gsap.from('.hero__media', { scale: 1.18, duration: 2.4, ease: 'expo.out' })
   gsap.from('.hero__wall', { yPercent: 100, duration: 1.6, ease: 'expo.out', delay: 0.2 })
   gsap.from('.hero__card', { yPercent: 40, autoAlpha: 0, duration: 1.2, ease: 'expo.out', delay: 0.9 })
+  gsap.from('.hero__scroll', { scale: 0, duration: 1.1, ease: 'back.out(1.6)', delay: 1.1 })
+  gsap.to('.hero__ring', { rotation: 360, duration: 20, repeat: -1, ease: 'none', transformOrigin: '50% 50%' })
 
   // Scroll: film sinks, copy lifts away, wall grows.
   gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } })
     .to('.hero__media video', { yPercent: 14, ease: 'none' }, 0)
     .to(".hero__content", { yPercent: -30, autoAlpha: 0, ease: 'none' }, 0)
     .to('.hero__card', { yPercent: -60, ease: 'none' }, 0)
+    .to('.hero__scroll', { autoAlpha: 0, yPercent: -40, ease: 'none', duration: 0.35 }, 0)
     .to('.hero__wall', { scaleY: 1.9, transformOrigin: 'bottom', ease: 'none' }, 0)
 
   // Pointer parallax on the film.
@@ -235,23 +266,28 @@ function home() {
     hero.addEventListener('pointermove', (e) => { px((e.clientX / innerWidth - 0.5) * -24); py((e.clientY / innerHeight - 0.5) * -14) })
   }
 
-  // The place name tracks out as it scrolls through.
-  gsap.fromTo('.place-title h2', { letterSpacing: '0.08em', marginRight: '-0.08em' }, {
-    letterSpacing: () => (matchMedia(DESKTOP).matches ? '0.34em' : '0.18em'),
-    marginRight: () => (matchMedia(DESKTOP).matches ? '-0.34em' : '-0.18em'),
-    ease: 'none', scrollTrigger: { trigger: '.place-title', start: 'top bottom', end: 'bottom 30%', scrub: true, invalidateOnRefresh: true },
+  // The place name grows into place as it scrolls through (transform only, so no reflow).
+  gsap.fromTo('.place-title h2', { scale: 0.82 }, {
+    scale: 1, ease: 'none', transformOrigin: '50% 100%',
+    scrollTrigger: { trigger: '.place-title', start: 'top bottom', end: 'top 35%', scrub: true },
   })
 
   // Destinations slide sideways while the section is pinned (desktop). Phones swipe natively.
   mm.add(DESKTOP, () => {
     const track = $('.rail__track')
     const dist = () => track.scrollWidth - innerWidth
-    gsap.to(track, {
+    const setBar = gsap.quickSetter('.rail__progress i', 'scaleX')
+    const slide = gsap.to(track, {
       x: () => -dist(), ease: 'none',
       scrollTrigger: {
-        trigger: '.rail-section', start: 'center center', end: () => '+=' + dist(), pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1,
-        onUpdate: (s) => gsap.set('.rail__progress i', { scaleX: s.progress }),
+        trigger: '.rail-section', start: 'center center', end: () => '+=' + dist(), pin: true, scrub: 0.9, invalidateOnRefresh: true, anticipatePin: 1,
+        onUpdate: (s) => setBar(s.progress),
       },
+    })
+    // Each picture drifts inside its card as the strip moves.
+    $$('.dest img', track).forEach((img) => {
+      gsap.fromTo(img, { xPercent: -7 }, { xPercent: 7, ease: 'none',
+        scrollTrigger: { trigger: img.parentElement, containerAnimation: slide, start: 'left right', end: 'right left', scrub: true } })
     })
   })
 
@@ -270,25 +306,30 @@ function home() {
     list.addEventListener('pointerleave', () => gsap.to(preview, { opacity: 0, scale: 0.6, duration: 0.35, ease: 'power3.in', overwrite: 'auto' }))
   }
 
-  // Film: a small window opens to the full screen.
-  gsap.timeline({ scrollTrigger: { trigger: '.film', start: 'top top', end: '+=120%', pin: true, scrub: 0.6, anticipatePin: 1 } })
-    .to('.film__media', { clipPath: 'inset(0% 0% round 0rem)', ease: 'power2.inOut', duration: 1 })
-    .from('.film__media video', { scale: 1.25, ease: 'none', duration: 1 }, 0)
+  // Film: a small card grows to fill the screen (scale only, which stays on the GPU).
+  const small = matchMedia(DESKTOP).matches ? 0.5 : 0.8
+  gsap.timeline({ scrollTrigger: { trigger: '.film', start: 'top top', end: '+=110%', pin: true, scrub: 0.7, anticipatePin: 1 } })
+    .fromTo('.film__media', { scale: small, borderRadius: '2rem' }, { scale: 1, borderRadius: '0rem', ease: 'power2.inOut', duration: 1 })
+    .fromTo('.film__media video', { scale: 1.3 }, { scale: 1, ease: 'none', duration: 1 }, 0)
     .from('.film__copy > *', { autoAlpha: 0, y: 50, stagger: 0.12, duration: 0.5 }, 0.45)
 }
 
 function marquee() {
   $$('.marquee__track').forEach((track) => {
     track.innerHTML += track.innerHTML
-    const tween = gsap.to(track, { xPercent: -50, duration: 38, ease: 'none', repeat: -1 })
+    const tween = gsap.to(track, { xPercent: -50, duration: 40, ease: 'none', repeat: -1 })
+    // One eased value drives the speed, so scrolling nudges the strip without restarting anything.
+    const speed = { v: 1 }
+    let dir = 1
+    const apply = () => tween.timeScale(speed.v)
     ScrollTrigger.create({
       trigger: track, start: 'top bottom', end: 'bottom top',
       onUpdate(self) {
-        const dir = self.direction
-        gsap.to(tween, { timeScale: dir * (1 + Math.min(Math.abs(self.getVelocity()) / 300, 6)), duration: 0.3, overwrite: true })
-        gsap.to(tween, { timeScale: dir, duration: 1.2, delay: 0.3 })
+        dir = self.direction
+        gsap.to(speed, { v: dir * (1 + Math.min(Math.abs(self.getVelocity()) / 350, 5)), duration: 0.25, overwrite: true, onUpdate: apply })
       },
     })
+    ScrollTrigger.addEventListener('scrollEnd', () => gsap.to(speed, { v: dir, duration: 1.4, ease: 'power2.out', overwrite: true, onUpdate: apply }))
   })
 }
 
@@ -297,9 +338,9 @@ function quotes() {
   if (!wrap) return
   const track = $('.quotes__track', wrap)
   const bounds = () => ({ minX: Math.min(0, wrap.offsetWidth - track.scrollWidth), maxX: 0 })
-  const [drag] = Draggable.create(track, { type: 'x', bounds: bounds(), inertia: true, edgeResistance: 0.85, dragResistance: 0.1 })
-  addEventListener('resize', () => { drag.applyBounds(bounds()) })
-  gsap.from(track, { x: 240, ease: 'none', scrollTrigger: { trigger: wrap, start: 'top bottom', end: 'top 40%', scrub: true } })
+  const [drag] = Draggable.create(track, { type: 'x', bounds: bounds(), inertia: true, edgeResistance: 0.8, throwResistance: 2200, zIndexBoost: false })
+  addEventListener('resize', () => drag.applyBounds(bounds()))
+  gsap.from($$('.quote', track), { x: 140, autoAlpha: 0, duration: 1.2, ease: 'expo.out', stagger: 0.09, scrollTrigger: { trigger: wrap, start: 'top 85%', once: true } })
 }
 
 function destinations() {

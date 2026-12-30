@@ -4,7 +4,6 @@
 <!--@head-->
 <title>Kyma Travel — Private journeys to the brightest places on earth</title>
 <meta name="description" content="Kyma plans private, slow-paced journeys to Santorini, the Amalfi Coast, Kyoto and beyond. Hand-picked stays, local hosts, one planner from first call to flight home.">
-<link rel="preload" as="image" href="media/hero.webp">
 </head>
 <body id="top">
 <!--@header-->
@@ -12,7 +11,7 @@
 
   <section class="hero">
     <div class="hero__media">
-      <video src="media/hero.mp4" poster="media/hero.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <video src="media/hero.mp4" poster="media/hero-1600.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     </div>
     <div class="hero__haze"></div>
     <div class="hero__content">
@@ -28,10 +27,14 @@
       </div>
     </div>
     <p class="hero__card">Good people. Brighter places.</p>
+    <a class="hero__scroll" href="#place" aria-label="Scroll to Santorini" data-magnetic>
+      <svg class="hero__ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="ring" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#ring">Scroll · Santorini · Scroll · Santorini · </textPath></text></svg>
+      <svg class="hero__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.500-4.500" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
     <svg class="hero__wall" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 180V96c160-58 330-70 520-28 150 33 260 52 420 30 190-26 330-78 500-70v152z"/></svg>
   </section>
 
-  <section class="place-title">
+  <section class="place-title" id="place">
     <h2 data-split="chars">Santorini</h2>
     <div><p class="kicker" data-reveal>Greece</p></div>
   </section>
@@ -45,15 +48,15 @@
       </div>
       <div class="intro__trio">
         <figure>
-          <div class="frame" data-clip><img src="media/terrace.webp" alt="Cafe table and two rattan chairs on a white terrace above the caldera" loading="lazy"></div>
+          <div class="frame" data-clip><img src="media/terrace-1100.webp" srcset="media/terrace-640.webp 640w, media/terrace-1100.webp 1100w, media/terrace-1600.webp 1600w" sizes="(max-width: 52rem) 50vw, 30vw" decoding="async" alt="Cafe table and two rattan chairs on a white terrace above the caldera" loading="lazy"></div>
           <p class="script intro__note" data-reveal>Same views.<br>A different you.</p>
         </figure>
         <figure>
-          <div class="frame frame--sq" data-clip data-delay=".12"><img src="media/sails.webp" alt="Three sailboats on deep blue water below volcanic cliffs" loading="lazy"></div>
+          <div class="frame frame--sq" data-clip data-delay=".12"><img src="media/sails-1100.webp" srcset="media/sails-640.webp 640w, media/sails-1100.webp 1100w, media/sails-1600.webp 1600w" sizes="(max-width: 52rem) 50vw, 30vw" decoding="async" alt="Three sailboats on deep blue water below volcanic cliffs" loading="lazy"></div>
           <figcaption data-reveal>Sail the caldera</figcaption>
         </figure>
         <figure>
-          <div class="frame frame--tall" data-clip data-delay=".24"><img src="media/alley.webp" alt="Stepped white alley under pink bougainvillea" loading="lazy"></div>
+          <div class="frame frame--tall" data-clip data-delay=".24"><img src="media/alley-1100.webp" srcset="media/alley-640.webp 640w, media/alley-1100.webp 1100w, media/alley-1600.webp 1600w" sizes="(max-width: 52rem) 92vw, 50vw" decoding="async" alt="Stepped white alley under pink bougainvillea" loading="lazy"></div>
           <figcaption data-reveal>Taste local life</figcaption>
         </figure>
       </div>
@@ -74,14 +77,14 @@
     </div>
     <div class="rail">
       <div class="rail__track">
-        <a class="dest" href="santorini.html" data-cursor="View"><div class="frame"><img src="media/hero-tall.webp" alt="Blue-domed church above the sea in Oia" loading="lazy"></div><div class="dest__body"><div><h3>Santorini</h3><p>Greece · 7 nights</p></div><p class="dest__price">from<b>€2,950</b></p></div></a>
-        <a class="dest" href="plan.html?to=Amalfi%20Coast" data-cursor="Plan"><div class="frame"><img src="media/amalfi.webp" alt="Pastel houses of Positano climbing a cliff" loading="lazy"></div><div class="dest__body"><div><h3>Amalfi Coast</h3><p>Italy · 6 nights</p></div><p class="dest__price">from<b>€3,400</b></p></div></a>
-        <a class="dest" href="plan.html?to=Kyoto" data-cursor="Plan"><div class="frame"><img src="media/kyoto.webp" alt="Quiet stone lane in Kyoto with a pagoda" loading="lazy"></div><div class="dest__body"><div><h3>Kyoto</h3><p>Japan · 9 nights</p></div><p class="dest__price">from<b>€4,800</b></p></div></a>
-        <a class="dest" href="plan.html?to=Marrakech" data-cursor="Plan"><div class="frame"><img src="media/marrakech.webp" alt="Riad courtyard with a turquoise pool" loading="lazy"></div><div class="dest__body"><div><h3>Marrakech</h3><p>Morocco · 5 nights</p></div><p class="dest__price">from<b>€1,900</b></p></div></a>
-        <a class="dest" href="plan.html?to=Bali" data-cursor="Plan"><div class="frame"><img src="media/bali.webp" alt="Rice terraces and palms at sunrise in Ubud" loading="lazy"></div><div class="dest__body"><div><h3>Bali</h3><p>Indonesia · 10 nights</p></div><p class="dest__price">from<b>€3,200</b></p></div></a>
-        <a class="dest" href="plan.html?to=Lisbon" data-cursor="Plan"><div class="frame"><img src="media/lisbon.webp" alt="Yellow tram between tiled houses in Alfama" loading="lazy"></div><div class="dest__body"><div><h3>Lisbon</h3><p>Portugal · 4 nights</p></div><p class="dest__price">from<b>€1,450</b></p></div></a>
-        <a class="dest" href="plan.html?to=Maldives" data-cursor="Plan"><div class="frame"><img src="media/maldives.webp" alt="Boardwalk to overwater villas across a turquoise lagoon" loading="lazy"></div><div class="dest__body"><div><h3>Maldives</h3><p>Indian Ocean · 7 nights</p></div><p class="dest__price">from<b>€6,200</b></p></div></a>
-        <a class="dest" href="plan.html?to=Patagonia" data-cursor="Plan"><div class="frame"><img src="media/patagonia.webp" alt="Granite towers reflected in a glacial lake" loading="lazy"></div><div class="dest__body"><div><h3>Patagonia</h3><p>Chile · 11 nights</p></div><p class="dest__price">from<b>€5,600</b></p></div></a>
+        <a class="dest" href="santorini.html" data-cursor="View"><div class="frame"><img src="media/hero-tall-1100.webp" srcset="media/hero-tall-640.webp 640w, media/hero-tall-1100.webp 1100w, media/hero-tall-1600.webp 1600w" sizes="(max-width: 52rem) 76vw, 28vw" decoding="async" alt="Blue-domed church above the sea in Oia"></div><div class="dest__body"><div><h3>Santorini</h3><p>Greece · 7 nights</p></div><p class="dest__price">from<b>€2,950</b></p></div></a>
+        <a class="dest" href="plan.html?to=Amalfi%20Coast" data-cursor="Plan"><div class="frame"><img src="media/amalfi-1100.webp" srcset="media/amalfi-640.webp 640w, media/amalfi-1100.webp 1100w, media/amalfi-1600.webp 1600w" sizes="(max-width: 52rem) 76vw, 28vw" decoding="async" alt="Pastel houses of Positano climbing a cliff"></div><div class="dest__body"><div><h3>Amalfi Coast</h3><p>Italy · 6 nights</p></div><p class="dest__price">from<b>€3,400</b></p></div></a>
+        <a class="dest" href="plan.html?to=Kyoto" data-cursor="Plan"><div class="frame"><img src="media/kyoto-1100.webp" srcset="media/kyoto-640.webp 640w, media/kyoto-1100.webp 1100w, media/kyoto-1600.webp 1600w" sizes="(max-width: 52rem) 76vw, 28vw" decoding="async" alt="Quiet stone lane in Kyoto with a pagoda"></div><div class="dest__body"><div><h3>Kyoto</h3><p>Japan · 9 nights</p></div><p class="dest__price">from<b>€4,800</b></p></div></a>
+        <a class="dest" href="plan.html?to=Marrakech" data-cursor="Plan"><div class="frame"><img src="media/marrakech-1100.webp" srcset="media/marrakech-640.webp 640w, media/marrakech-1100.webp 1100w, media/marrakech-1600.webp 1600w" sizes="(max-width: 52rem) 76vw, 28vw" decoding="async" alt="Riad courtyard with a turquoise pool"></div><div class="dest__body"><div><h3>Marrakech</h3><p>Morocco · 5 nights</p></div><p class="dest__price">from<b>€1,900</b></p></div></a>
+        <a class="dest" href="plan.html?to=Bali" data-cursor="Plan"><div class="frame"><img src="media/bali-1100.webp" srcset="media/bali-640.webp 640w, media/bali-1100.webp 1100w, media/bali-1600.webp 1600w" sizes="(max-width: 52rem) 76vw, 28vw" decoding="async" alt="Rice terraces and palms at sunrise in Ubud"></div><div class="dest__body"><div><h3>Bali</h3><p>Indonesia · 10 nights</p></div><p class="dest__price">from<b>€3,200</b></p></div></a>
+        <a class="dest" href="plan.html?to=Lisbon" data-cursor="Plan"><div class="frame"><img src="media/lisbon-1100.webp" srcset="media/lisbon-640.webp 640w, media/lisbon-1100.webp 1100w, media/lisbon-1600.webp 1600w" sizes="(max-width: 52rem) 76vw, 28vw" decoding="async" alt="Yellow tram between tiled houses in Alfama"></div><div class="dest__body"><div><h3>Lisbon</h3><p>Portugal · 4 nights</p></div><p class="dest__price">from<b>€1,450</b></p></div></a>
+        <a class="dest" href="plan.html?to=Maldives" data-cursor="Plan"><div class="frame"><img src="media/maldives-1100.webp" srcset="media/maldives-640.webp 640w, media/maldives-1100.webp 1100w, media/maldives-1600.webp 1600w" sizes="(max-width: 52rem) 76vw, 28vw" decoding="async" alt="Boardwalk to overwater villas across a turquoise lagoon"></div><div class="dest__body"><div><h3>Maldives</h3><p>Indian Ocean · 7 nights</p></div><p class="dest__price">from<b>€6,200</b></p></div></a>
+        <a class="dest" href="plan.html?to=Patagonia" data-cursor="Plan"><div class="frame"><img src="media/patagonia-1100.webp" srcset="media/patagonia-640.webp 640w, media/patagonia-1100.webp 1100w, media/patagonia-1600.webp 1600w" sizes="(max-width: 52rem) 76vw, 28vw" decoding="async" alt="Granite towers reflected in a glacial lake"></div><div class="dest__body"><div><h3>Patagonia</h3><p>Chile · 11 nights</p></div><p class="dest__price">from<b>€5,600</b></p></div></a>
       </div>
       <div class="rail__progress" aria-hidden="true"><i></i></div>
     </div>
@@ -97,17 +100,17 @@
         <a class="link" href="experiences.html" data-reveal>All experiences</a>
       </div>
       <div class="xp">
-        <a class="xp__row" href="experiences.html#sail" data-reveal><span>Sea</span><h3>Sunset catamaran</h3><p>Five hours around the caldera with a skipper, a swim stop and dinner on deck.</p><span class="xp__len">5 hours</span><div class="frame"><img src="media/catamaran.webp" alt="" loading="lazy"></div></a>
-        <a class="xp__row" href="experiences.html#table" data-reveal><span>Food</span><h3>The long lunch</h3><p>A taverna table by the water, the morning's catch and no reason to leave.</p><span class="xp__len">3 hours</span><div class="frame"><img src="media/taverna.webp" alt="" loading="lazy"></div></a>
-        <a class="xp__row" href="experiences.html#hike" data-reveal><span>Land</span><h3>Caldera rim walk</h3><p>Fira to Oia at first light with a guide who knows which chapel has the key.</p><span class="xp__len">4 hours</span><div class="frame"><img src="media/hike.webp" alt="" loading="lazy"></div></a>
-        <a class="xp__row" href="experiences.html#wine" data-reveal><span>Wine</span><h3>Volcanic vineyards</h3><p>Three family estates, basket-trained vines and assyrtiko poured by the people who grow it.</p><span class="xp__len">Half day</span><div class="frame"><img src="media/wine.webp" alt="" loading="lazy"></div></a>
+        <a class="xp__row" href="experiences.html#sail" data-reveal><span>Sea</span><h3>Sunset catamaran</h3><p>Five hours around the caldera with a skipper, a swim stop and dinner on deck.</p><span class="xp__len">5 hours</span><div class="frame"><img src="media/catamaran-1100.webp" srcset="media/catamaran-640.webp 640w, media/catamaran-1100.webp 1100w, media/catamaran-1600.webp 1600w" sizes="(max-width: 52rem) 92vw, 50vw" decoding="async" alt="" loading="lazy"></div></a>
+        <a class="xp__row" href="experiences.html#table" data-reveal><span>Food</span><h3>The long lunch</h3><p>A taverna table by the water, the morning's catch and no reason to leave.</p><span class="xp__len">3 hours</span><div class="frame"><img src="media/taverna-1100.webp" srcset="media/taverna-640.webp 640w, media/taverna-1100.webp 1100w, media/taverna-1600.webp 1600w" sizes="(max-width: 52rem) 92vw, 50vw" decoding="async" alt="" loading="lazy"></div></a>
+        <a class="xp__row" href="experiences.html#hike" data-reveal><span>Land</span><h3>Caldera rim walk</h3><p>Fira to Oia at first light with a guide who knows which chapel has the key.</p><span class="xp__len">4 hours</span><div class="frame"><img src="media/hike-1100.webp" srcset="media/hike-640.webp 640w, media/hike-1100.webp 1100w, media/hike-1600.webp 1600w" sizes="(max-width: 52rem) 92vw, 50vw" decoding="async" alt="" loading="lazy"></div></a>
+        <a class="xp__row" href="experiences.html#wine" data-reveal><span>Wine</span><h3>Volcanic vineyards</h3><p>Three family estates, basket-trained vines and assyrtiko poured by the people who grow it.</p><span class="xp__len">Half day</span><div class="frame"><img src="media/wine-1100.webp" srcset="media/wine-640.webp 640w, media/wine-1100.webp 1100w, media/wine-1600.webp 1600w" sizes="(max-width: 52rem) 92vw, 50vw" decoding="async" alt="" loading="lazy"></div></a>
       </div>
     </div>
-    <div class="xp-preview" aria-hidden="true"><img src="media/catamaran.webp" alt=""><img src="media/taverna.webp" alt=""><img src="media/hike.webp" alt=""><img src="media/wine.webp" alt=""></div>
+    <div class="xp-preview" aria-hidden="true"><img src="media/catamaran-1100.webp" srcset="media/catamaran-640.webp 640w, media/catamaran-1100.webp 1100w, media/catamaran-1600.webp 1600w" sizes="352px" decoding="async" alt=""><img src="media/taverna-1100.webp" srcset="media/taverna-640.webp 640w, media/taverna-1100.webp 1100w, media/taverna-1600.webp 1600w" sizes="352px" decoding="async" alt=""><img src="media/hike-1100.webp" srcset="media/hike-640.webp 640w, media/hike-1100.webp 1100w, media/hike-1600.webp 1600w" sizes="352px" decoding="async" alt=""><img src="media/wine-1100.webp" srcset="media/wine-640.webp 640w, media/wine-1100.webp 1100w, media/wine-1600.webp 1600w" sizes="352px" decoding="async" alt=""></div>
   </section>
 
   <section class="film">
-    <div class="film__media"><video src="media/sail.mp4" poster="media/catamaran.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+    <div class="film__media"><video src="media/sail.mp4" poster="media/catamaran-1100.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
     <div class="film__copy">
       <h2>Slower days.<br><em>Brighter you.</em></h2>
       <a class="btn btn--plaster" href="experiences.html" data-magnetic><span>See the experiences</span></a>
@@ -155,15 +158,15 @@
         <a class="link" href="journal.html" data-reveal>Read the journal</a>
       </div>
       <div class="grid-3">
-        <a class="post" href="journal.html" data-cursor="Read"><div class="frame frame--land" data-clip><img src="media/harbour.webp" alt="Fishing boats in a small Greek harbour at dawn" loading="lazy"></div><p class="post__meta" data-reveal><span>Greece</span><span>6 min read</span></p><h3 data-reveal>The islands the ferries skip</h3></a>
-        <a class="post" href="journal.html" data-cursor="Read"><div class="frame frame--land" data-clip data-delay=".1"><img src="media/market.webp" alt="Market stall with lemons, tomatoes and figs" loading="lazy"></div><p class="post__meta" data-reveal><span>Food</span><span>4 min read</span></p><h3 data-reveal>How to shop a Mediterranean market like you live there</h3></a>
-        <a class="post" href="journal.html" data-cursor="Read"><div class="frame frame--land" data-clip data-delay=".2"><img src="media/train.webp" alt="Red train crossing a stone viaduct" loading="lazy"></div><p class="post__meta" data-reveal><span>Slow travel</span><span>8 min read</span></p><h3 data-reveal>Five train rides better than the flight</h3></a>
+        <a class="post" href="journal.html" data-cursor="Read"><div class="frame frame--land" data-clip><img src="media/harbour-1100.webp" srcset="media/harbour-640.webp 640w, media/harbour-1100.webp 1100w, media/harbour-1600.webp 1600w" sizes="(max-width: 52rem) 92vw, 31vw" decoding="async" alt="Fishing boats in a small Greek harbour at dawn" loading="lazy"></div><p class="post__meta" data-reveal><span>Greece</span><span>6 min read</span></p><h3 data-reveal>The islands the ferries skip</h3></a>
+        <a class="post" href="journal.html" data-cursor="Read"><div class="frame frame--land" data-clip data-delay=".1"><img src="media/market-1100.webp" srcset="media/market-640.webp 640w, media/market-1100.webp 1100w, media/market-1600.webp 1600w" sizes="(max-width: 52rem) 92vw, 31vw" decoding="async" alt="Market stall with lemons, tomatoes and figs" loading="lazy"></div><p class="post__meta" data-reveal><span>Food</span><span>4 min read</span></p><h3 data-reveal>How to shop a Mediterranean market like you live there</h3></a>
+        <a class="post" href="journal.html" data-cursor="Read"><div class="frame frame--land" data-clip data-delay=".2"><img src="media/train-1100.webp" srcset="media/train-640.webp 640w, media/train-1100.webp 1100w, media/train-1600.webp 1600w" sizes="(max-width: 52rem) 92vw, 31vw" decoding="async" alt="Red train crossing a stone viaduct" loading="lazy"></div><p class="post__meta" data-reveal><span>Slow travel</span><span>8 min read</span></p><h3 data-reveal>Five train rides better than the flight</h3></a>
       </div>
     </div>
   </section>
 
   <section class="cta">
-    <div class="cta__media"><img src="media/dusk.webp" alt="" loading="lazy"></div>
+    <div class="cta__media"><img src="media/dusk-1100.webp" srcset="media/dusk-640.webp 640w, media/dusk-1100.webp 1100w, media/dusk-1600.webp 1600w" sizes="100vw" decoding="async" alt="" loading="lazy"></div>
     <div class="cta__copy">
       <h2 class="d1" data-split="lines">Where to next?</h2>
       <p class="lead" data-reveal>Tell us the month and the mood. You'll have a plan in five days.</p>
